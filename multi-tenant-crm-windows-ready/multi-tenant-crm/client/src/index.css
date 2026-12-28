@@ -1,0 +1,355 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    @apply antialiased text-neutral-900 bg-white transition-colors duration-150;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300/80 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-400;
+  }
+
+  .dark body {
+    background-color: #050505;
+    color: #f4f4f5;
+    color-scheme: dark;
+  }
+
+  /* Guarantee crisp legible form controls everywhere (pages, modals, drawers, palettes) */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    background-color: #ffffff;
+    color: #171717;
+    border-color: #d4d4d8;
+  }
+
+  .dark input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  .dark select,
+  .dark textarea {
+    background-color: #141414 !important;
+    color: #fafafa !important;
+    border-color: #303030 !important;
+    color-scheme: dark;
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: #71717a !important;
+  }
+
+  .dark select option {
+    background-color: #141414 !important;
+    color: #fafafa !important;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: #262626;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #3f3f46;
+  }
+}
+
+/* =========================================================
+   LIGHT MODE — Crisp white surfaces, dark high-contrast text
+   ========================================================= */
+main {
+  background-color: #fafafa;
+  color: #171717;
+}
+
+main .bg-indigo-600 {
+  background-color: #059669;
+  color: #ffffff;
+}
+main .bg-indigo-600:hover,
+main .hover\:bg-indigo-700:hover {
+  background-color: #047857;
+  color: #ffffff;
+}
+
+/* Keep light-mode contrast crisp on neutral/white cards */
+main .shadow-sm {
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   DARK MODE — Obsidian black surfaces, bright legible text
+   ========================================================= */
+.dark main,
+.dark .bg-slate-50.dark\:bg-black {
+  background-color: #050505 !important;
+  color: #f4f4f5 !important;
+}
+
+.dark header {
+  background-color: rgba(10, 10, 10, 0.94) !important;
+  border-color: #1f1f1f !important;
+  color: #f4f4f5 !important;
+}
+
+.dark aside {
+  background-color: #0a0a0a !important;
+  border-color: #1f1f1f !important;
+  color: #f4f4f5 !important;
+}
+
+/* Headings & text scale */
+.dark main h1,
+.dark main h2,
+.dark main h3,
+.dark main h4,
+.dark main .text-slate-900,
+.dark main .text-neutral-900 {
+  color: #fafafa !important;
+}
+
+.dark main .text-slate-800,
+.dark main .text-neutral-800 {
+  color: #e4e4e7 !important;
+}
+
+.dark main .text-slate-700,
+.dark main .text-neutral-700 {
+  color: #d4d4d8 !important;
+}
+
+.dark main .text-slate-600,
+.dark main .text-slate-500,
+.dark main .text-neutral-600,
+.dark main .text-neutral-500 {
+  color: #a1a1aa !important;
+}
+
+.dark main .text-slate-400,
+.dark main .text-neutral-400 {
+  color: #8a8a93 !important;
+}
+
+/* Solid dark surfaces */
+.dark main .bg-white {
+  background-color: #0f0f0f !important;
+}
+
+.dark main .bg-slate-50,
+.dark main .bg-slate-100,
+.dark main .bg-slate-100\/80 {
+  background-color: #161616 !important;
+}
+
+.dark main .bg-slate-900 {
+  background-color: #171717 !important;
+  color: #fafafa !important;
+}
+
+.dark main .bg-slate-900 .text-white {
+  color: #fafafa !important;
+}
+
+.dark main .bg-slate-900 .text-slate-300 {
+  color: #d4d4d8 !important;
+}
+
+.dark main .bg-slate-900 .text-slate-400 {
+  color: #a1a1aa !important;
+}
+
+/* Hairline borders */
+.dark main .border-slate-200,
+.dark main .border-slate-100,
+.dark main .border-slate-300 {
+  border-color: #242424 !important;
+}
+
+.dark main .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1c1c1c !important;
+}
+
+/* Primary emerald buttons in dark mode (crisp black text on bright mint) */
+.dark main .bg-indigo-600 {
+  background-color: #10b981 !important;
+  color: #03130c !important;
+}
+.dark main .bg-indigo-600:hover,
+.dark main .hover\:bg-indigo-700:hover {
+  background-color: #34d399 !important;
+  color: #03130c !important;
+}
+
+/* Solid color buttons always keep white text in both modes */
+.dark main .bg-emerald-600,
+.dark main .bg-rose-600,
+.dark main .bg-blue-600,
+.dark main .bg-purple-600,
+.dark main .bg-violet-600,
+.dark main .bg-amber-500 {
+  color: #ffffff !important;
+}
+
+/* Readable soft badges & status pills in dark mode */
+.dark main .bg-indigo-50,
+.dark main .bg-indigo-50\/60 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+.dark main .text-indigo-600,
+.dark main .text-indigo-700,
+.dark main .text-indigo-800,
+.dark main .text-indigo-900 {
+  color: #6ee7b7 !important;
+}
+
+.dark main .bg-emerald-50,
+.dark main .bg-emerald-50\/60 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+.dark main .text-emerald-600,
+.dark main .text-emerald-700,
+.dark main .text-emerald-800 {
+  color: #6ee7b7 !important;
+}
+
+.dark main .bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.14) !important;
+  border-color: rgba(14, 165, 233, 0.3) !important;
+}
+.dark main .text-sky-600,
+.dark main .text-sky-700 {
+  color: #7dd3fc !important;
+}
+
+.dark main .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.14) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+.dark main .text-blue-600,
+.dark main .text-blue-700 {
+  color: #93c5fd !important;
+}
+
+.dark main .bg-purple-50 {
+  background-color: rgba(168, 85, 247, 0.14) !important;
+  border-color: rgba(168, 85, 247, 0.3) !important;
+}
+.dark main .text-purple-600,
+.dark main .text-purple-700 {
+  color: #d8b4fe !important;
+}
+
+.dark main .bg-amber-50,
+.dark main .bg-amber-50\/60 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+.dark main .text-amber-600,
+.dark main .text-amber-700 {
+  color: #fcd34d !important;
+}
+
+.dark main .bg-rose-50,
+.dark main .bg-rose-50\/20,
+.dark main .bg-rose-100,
+.dark main .bg-red-50 {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+  border-color: rgba(244, 63, 94, 0.3) !important;
+}
+.dark main .text-rose-600,
+.dark main .text-rose-700,
+.dark main .text-red-600,
+.dark main .text-red-700 {
+  color: #fda4af !important;
+}
+
+/* Form controls (main + modals) */
+.dark main input,
+.dark main select,
+.dark main textarea,
+.dark .fixed input,
+.dark .fixed select,
+.dark .fixed textarea {
+  background-color: #141414 !important;
+  color: #f4f4f5 !important;
+  border-color: #2a2a2a !important;
+}
+
+.dark main select option,
+.dark .fixed select option {
+  background-color: #141414;
+  color: #f4f4f5;
+}
+
+.dark main input::placeholder,
+.dark main textarea::placeholder,
+.dark .fixed input::placeholder,
+.dark .fixed textarea::placeholder {
+  color: #71717a !important;
+}
+
+.dark main tr:hover {
+  background-color: #161616 !important;
+}
+
+.dark main code {
+  background-color: #1a1a1a !important;
+  color: #6ee7b7 !important;
+  border-color: #2a2a2a !important;
+}
+
+/* Modals & popovers text harmony */
+.dark .fixed h2,
+.dark .fixed h3,
+.dark .fixed .text-slate-900 {
+  color: #fafafa !important;
+}
+
+.dark .fixed .text-slate-700,
+.dark .fixed .text-slate-600 {
+  color: #d4d4d8 !important;
+}
+
+.dark .fixed .text-slate-500,
+.dark .fixed .text-slate-400 {
+  color: #a1a1aa !important;
+}
+
+/* Recharts dark readability */
+.dark .recharts-cartesian-axis-tick-value,
+.dark .recharts-legend-item-text {
+  fill: #a1a1aa !important;
+  color: #a1a1aa !important;
+}
+
+.dark .recharts-cartesian-grid line {
+  stroke: #1f1f1f;
+}
+
+.dark .recharts-default-tooltip {
+  background-color: #0f0f0f !important;
+  border-color: #262626 !important;
+  color: #f4f4f5 !important;
+  border-radius: 10px !important;
+}
